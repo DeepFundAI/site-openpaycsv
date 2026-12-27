@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Open Payments NPI Luhn &amp; NDC Validation Error Fix Guide</title>
+  <meta name="description" content="Resolve CMS Open Payments 10-digit NPI 80840 Luhn errors (E-917), 10-digit 3-segment NDC mismatches (E-9031), and official E-* codes offline pre-upload.">
+  <link rel="canonical" href="https://openpaycsv.deepfundai.com/open-payments-npi-luhn-ndc-validation-errors/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Open Payments NPI Luhn &amp; NDC Validation Error Fix Guide">
+  <meta property="og:description" content="Resolve CMS Open Payments 10-digit NPI 80840 Luhn errors (E-917), 10-digit 3-segment NDC mismatches (E-9031), and official E-* codes offline pre-upload.">
+  <meta property="og:url" content="https://openpaycsv.deepfundai.com/open-payments-npi-luhn-ndc-validation-errors/">
+  <meta property="og:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open Payments NPI Luhn &amp; NDC Validation Error Fix Guide">
+  <meta name="twitter:description" content="Resolve CMS Open Payments 10-digit NPI 80840 Luhn errors (E-917), 10-digit 3-segment NDC mismatches (E-9031), and official E-* codes offline pre-upload.">
+  <meta name="twitter:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23ffffff'%3EOPAY%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">OPAY</span><span>OpenPayCSV Local</span><span class="brand-sub">CMS 42 CFR 403.904</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe CSV Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by the U.S. CMS or HHS. Always cross-check error codes against the latest CMS Open Payments Error and Warning Code Key before final portal attestation.
+    </div>
+
+    <section class="seo-hero">
+      <h1>CMS Open Payments NPI Luhn &amp; NDC Validation Error Fix Guide</h1>
+      <p>Invalid covered recipient NPIs, malformed National Drug Codes (NDCs), and unmapped enumerations are the fastest way to trigger CMS Open Payments bulk upload rejections. Running deterministic offline checks catches every bad row before uploading to the portal.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. How the 10-Digit NPI <code>80840</code> Luhn Check Works</h2>
+      <p>Every U.S. National Provider Identifier (NPI) is a 10-digit numeric string whose tenth digit is an ISO/IEC 7812 Luhn mod-10 check digit calculated over the 15-digit healthcare identifier formed by prepending <code>80840</code> to the first 9 digits.</p>
+      <ul>
+        <li><strong>Constant Prefix Contribution</strong>: Prepending <code>80840</code> adds a fixed sum of <code>24</code> to the doubled-alternate-digit Luhn total of the 9-digit NPI base.</li>
+        <li><strong>Official Error Codes (<code>E-917</code> / <code>E-951</code> / <code>E-972</code>)</strong>: Transposed digits from manual T&amp;E sheets, 9-digit truncated numbers (even present in CMS's own Research sample file), or Excel scientific notation (<code>1.23E+09</code>) fail instantly and are flagged row-by-row.</li>
+        <li><strong>Non-Physician Covered Recipients (<code>101..106</code>)</strong>: Under expanded Sunshine Act rules, PAs, NPs, CNSs, CRNAs, and CNMs require valid NPIs and comma-delimited Primary Type codes (max 6 unique values, <code>E-9055</code> / <code>E-9057</code>).</li>
+      </ul>
+
+      <h2>2. 10-Digit 3-Segment NDC (<code>E-9031</code>), BigInt Cents &amp; Enum Guardrails</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>Validation Gate</th><th>Common Portal Rejection Cause</th><th>Offline Preflight Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>NDC</code> Product Code (<code>E-9031</code>)</td><td>Submitting 11-digit HIPAA <code>5-4-2</code> NDCs or all-zero strings instead of CMS 10-digit 3-segment NDCs</td><td>Enforces exact <code>4-4-2</code>, <code>5-3-2</code>, or <code>5-4-1</code> syntax, Drug/Biological-only (<code>E-9024</code>), and consecutive product slots (<code>E-9025</code>)</td></tr>
+          <tr><td>Integer-Cent Amounts (<code>E-726</code> / <code>E-7003</code>)</td><td>Floating-point rounding drift, currency symbols (<code>$</code>), zero General/Research amounts, or dual-zero Ownership</td><td>Parses exact BigInt integer cents (<code>&le; $9,999,999,999.99</code>) with zero float boundary dead-zones</td></tr>
+          <tr><td>Controlled Enumerations &amp; Dates (<code>E-927</code>)</td><td>Out-of-vocabulary Form/Nature of Payment, invalid <code>YYYYMMDD</code> dates, or bad USPS/country codes</td><td>Highlights non-whitelisted values with visible <code>[INVALID: ...]</code> selectors across 59 USPS states &amp; 233 CMS countries</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Validate NPI &amp; NDC Offline Now</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe (|) CSV Guide</a>
+        <a class="btn btn-secondary" href="../sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904 Checklist</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline Healthcare Compliance Utilities">
+      <h2>Related Offline Healthcare Compliance Utilities</h2>
+      <p>Auditing medical billing and payer files offline? Explore <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a> (X12 835 ERA) and <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a> (CMS-1500 &amp; 837P).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">OpenPayCSV Workbench</a>
+      <a href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe CSV Guide</a>
+      <a href="../cms-open-payments-250mb-file-split-guide/">250 MB Splitter</a>
+      <a href="../sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904 Checklist</a>
+      <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a>
+      <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with CMS or HHS. Always verify against official CMS Open Payments documentation. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

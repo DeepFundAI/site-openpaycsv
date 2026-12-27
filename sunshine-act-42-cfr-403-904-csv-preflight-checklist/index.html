@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sunshine Act 42 CFR 403.904 CSV Preflight Audit Guide</title>
+  <meta name="description" content="Preflight General, Research, and Ownership transfers under 42 CFR 403.904 locally ahead of the CMS Open Payments February-March window with redacted PDFs.">
+  <link rel="canonical" href="https://openpaycsv.deepfundai.com/sunshine-act-42-cfr-403-904-csv-preflight-checklist/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sunshine Act 42 CFR 403.904 CSV Preflight Audit Guide">
+  <meta property="og:description" content="Preflight General, Research, and Ownership transfers under 42 CFR 403.904 locally ahead of the CMS Open Payments February-March window with redacted PDFs.">
+  <meta property="og:url" content="https://openpaycsv.deepfundai.com/sunshine-act-42-cfr-403-904-csv-preflight-checklist/">
+  <meta property="og:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sunshine Act 42 CFR 403.904 CSV Preflight Audit Guide">
+  <meta name="twitter:description" content="Preflight General, Research, and Ownership transfers under 42 CFR 403.904 locally ahead of the CMS Open Payments February-March window with redacted PDFs.">
+  <meta name="twitter:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23ffffff'%3EOPAY%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">OPAY</span><span>OpenPayCSV Local</span><span class="brand-sub">CMS 42 CFR 403.904</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-250mb-file-split-guide/">250 MB Splitter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by the U.S. CMS or HHS. Statutory citations summarize 42 CFR 403.900–403.914 for preflight workflow hygiene and do not constitute legal advice.
+    </div>
+
+    <section class="seo-hero">
+      <h1>Sunshine Act 42 CFR 403.904 CSV Preflight &amp; Audit Workpaper Guide</h1>
+      <p>Under the U.S. Physician Payments Sunshine Act (<strong>42 CFR §§403.900–403.914</strong>), applicable manufacturers and group purchasing organizations (GPOs) report prior-calendar-year transfers of value during the annual <strong>February–March CMS submission window</strong>. Under 42 CFR §403.912, civil monetary penalties range from $1,000–$10,000 per unreported transfer (and up to $100,000 per knowing failure, subject to annual inflation adjustments).</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Five-Point Offline Preflight Before CMS Portal Upload</h2>
+      <ol>
+        <li><strong>Scope &amp; File Category Split</strong>: Separate General Payments, Research Payments, and Physician Ownership or Investment Interests into dedicated files matching the current CMS Submission Data Mapping Document.</li>
+        <li><strong>Header &amp; Delimiter Discipline</strong>: Verify exact column order, eliminate misspelled headers or unclosed RFC-4180 quotes, and serialize strictly as Pipe (<code>|</code>) delimited text with zero injected banners or watermarks.</li>
+        <li><strong>Identifier, Date &amp; Amount Integrity</strong>: Confirm 10-digit NPIs pass the <code>80840</code> Luhn mod-10 check (<code>E-917</code>), validate 10-digit 3-segment NDCs (<code>E-9031</code>) and <code>YYYYMMDD</code> dates within the Program Year (<code>E-927</code>), and reconcile transfer totals in exact BigInt integer cents.</li>
+        <li><strong>250 MB Chunk Verification</strong>: Split oversized extracts cleanly on row boundaries with repeated official headers and verify chunk totals equal the master extract.</li>
+        <li><strong>Redacted Compliance Workpaper PDF</strong>: Archive an A4 vector audit PDF with Teaching Hospital TINs (<code>*********</code>), personal emails, international phone numbers, and free-text PII automatically scrubbed while keeping reportable NPIs, NDCs, and official dates intact. Note: offline preflight checks syntax, Luhn, enums, and cross-field rules without connecting to live CMS NPPES, VPL, or FDA NDC registries — always run CMS Portal Pre-Validation before final March 31 attestation.</li>
+      </ol>
+
+      <h2>2. Why Offline Browser RAM Execution Matters</h2>
+      <p>Pre-submission Sunshine Act extracts contain unpublished physician compensation, clinical research agreements, and sensitive internal tracking notes. Running preflight strictly in browser RAM under <code>CSP: connect-src 'none'</code> ensures zero third-party cloud storage, zero cookies, and zero external API calls before you upload directly to CMS.</p>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Launch Offline Preflight Workbench</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe (|) CSV Guide</a>
+        <a class="btn btn-secondary" href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline Healthcare Compliance Utilities">
+      <h2>Related Offline Healthcare Compliance Utilities</h2>
+      <p>Supporting healthcare revenue-cycle or payer compliance teams? Try <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a> (X12 835 ERA) or <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a> (CMS-1500 &amp; 837P).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">OpenPayCSV Workbench</a>
+      <a href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe CSV Guide</a>
+      <a href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      <a href="../cms-open-payments-250mb-file-split-guide/">250 MB Splitter</a>
+      <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a>
+      <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with CMS or HHS. Always verify against official CMS Open Payments documentation. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

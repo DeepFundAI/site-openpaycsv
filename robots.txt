@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openpaycsv.deepfundai.com/sitemap.xml

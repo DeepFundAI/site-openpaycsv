@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CMS Open Payments 250 MB CSV File Split &amp; Header Guide</title>
+  <meta name="description" content="Split large CMS Open Payments pipe-delimited CSV submissions under the 250 MB portal cap locally while preserving official headers and zero row truncation.">
+  <link rel="canonical" href="https://openpaycsv.deepfundai.com/cms-open-payments-250mb-file-split-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CMS Open Payments 250 MB CSV File Split &amp; Header Guide">
+  <meta property="og:description" content="Split large CMS Open Payments pipe-delimited CSV submissions under the 250 MB portal cap locally while preserving official headers and zero row truncation.">
+  <meta property="og:url" content="https://openpaycsv.deepfundai.com/cms-open-payments-250mb-file-split-guide/">
+  <meta property="og:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CMS Open Payments 250 MB CSV File Split &amp; Header Guide">
+  <meta name="twitter:description" content="Split large CMS Open Payments pipe-delimited CSV submissions under the 250 MB portal cap locally while preserving official headers and zero row truncation.">
+  <meta name="twitter:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23ffffff'%3EOPAY%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">OPAY</span><span>OpenPayCSV Local</span><span class="brand-sub">CMS 42 CFR 403.904</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by the U.S. CMS or HHS. Chunked pipe-delimited files contain pure CMS submission rows with repeated official headers and zero injected tool metadata.
+    </div>
+
+    <section class="seo-hero">
+      <h1>CMS Open Payments 250 MB CSV File Split &amp; Header Preservation Guide</h1>
+      <p>CMS Open Payments enforces a strict <strong>250 MB maximum file size</strong> per bulk submission upload. When high-volume pharma or medtech manufacturers exceed that byte ceiling across tens of thousands of transfers, naive binary splitting breaks UTF-8 characters and strips required column headers from parts 2 through N.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Whole-Row Byte-Exact Splitting Rules</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>Split Requirement</th><th>Generic Text / Binary Splitter</th><th>OpenPayCSV Local Byte-Safe Splitter</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Header Row Repeat</td><td>Missing on part 2+, causing immediate CMS schema rejection</td><td>Prepends the exact official CMS header row to every output part</td></tr>
+          <tr><td>Row Boundary Integrity</td><td>Cuts mid-record or mid-UTF-8 sequence at fixed byte offsets</td><td>Measures UTF-8 byte length per serialized row and splits cleanly between rows</td></tr>
+          <tr><td>Part Numbering &amp; Reconciliation</td><td>No row-count manifest or SHA-256 verification</td><td>Deterministic part naming plus total row &amp; cent-exact dollar reconciliation</td></tr>
+          <tr><td>Zero Data Pollution</td><td>May prepend tool notices or trailing summary rows</td><td>100% clean CMS Pipe (<code>|</code>) payload with zero injected footers</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Operational Tips for Multi-Chunk Portal Uploads</h2>
+      <ul>
+        <li><strong>Separate by Record Category</strong>: Keep General Payments (80 cols), Research Payments (183 cols), and Physician Ownership or Investment Interests (35 cols) in separate CRLF pipe-delimited batches matching their official CMS PY2023+ mapping schemas.</li>
+        <li><strong>Reserve Safety Headroom</strong>: Keep each chunk strictly within the <code>250,000,000</code>-byte (250 MB) CMS cap (including CRLF line endings and repeated header bytes) so portal intake never trips on exact-boundary overhead.</li>
+        <li><strong>Reconcile Before Attestation</strong>: Compare your A4 audit PDF chunk manifest (part count, row count, integer-cent sum) against CMS portal intake totals before signing attestation.</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Open 250 MB Pipe Splitter</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe (|) CSV Guide</a>
+        <a class="btn btn-secondary" href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline Healthcare Compliance Utilities">
+      <h2>Related Offline Healthcare Compliance Utilities</h2>
+      <p>Need offline flat-file tools for other healthcare workflows? Try <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a> (HIPAA X12 835 ERA) or <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a> (CMS-1500 &amp; 837P).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">OpenPayCSV Workbench</a>
+      <a href="../cms-open-payments-pipe-delimited-csv-converter/">Pipe CSV Guide</a>
+      <a href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      <a href="../sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904 Checklist</a>
+      <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a>
+      <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with CMS or HHS. Always verify against official CMS Open Payments documentation. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

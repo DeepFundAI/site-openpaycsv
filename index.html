@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>OpenPayCSV Local — Offline CMS Open Payments CSV Tool</title>
+  <meta name="description" content="Convert Excel CSV or TSV into CMS Open Payments pipe-delimited (|) files offline. Check NPI Luhn, 10-digit NDC, 250 MB splitting &amp; A4 audit PDF.">
+  <link rel="canonical" href="https://openpaycsv.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenPayCSV Local — Offline CMS Open Payments CSV Tool">
+  <meta property="og:description" content="Convert Excel CSV or TSV into CMS Open Payments pipe-delimited (|) files offline. Check NPI Luhn, 10-digit NDC, 250 MB splitting &amp; A4 audit PDF.">
+  <meta property="og:url" content="https://openpaycsv.deepfundai.com/">
+  <meta property="og:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenPayCSV Local — Offline CMS Open Payments CSV Tool">
+  <meta name="twitter:description" content="Convert Excel CSV or TSV into CMS Open Payments pipe-delimited (|) files offline. Check NPI Luhn, 10-digit NDC, 250 MB splitting &amp; A4 audit PDF.">
+  <meta name="twitter:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23ffffff'%3EOPAY%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles-base.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark">OPAY</span><span>OpenPayCSV Local</span><span class="brand-sub">v1.0.1 · CMS PY2023+</span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-desktop pill-ok">100% Browser RAM · connect-src none</span>
+        <span id="statusPill" class="pill pill-warn">UNVALIDATED</span>
+        <button id="btnPricing" type="button" class="btn-secondary">Licensing ($29/$49)</button>
+        <button id="btnClearRam" type="button" class="btn-danger">Clear RAM</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>CMS Open Payments Pipe (|) CSV Preflight &amp; 250 MB Splitter</h1>
+        <p>Convert Excel CSV/TSV to official PY2023+ pipe-delimited files across General (80 cols), Physician Ownership (35 cols), and Research (183 cols) with 80840 Luhn NPI, 10-digit FDA NDC, BigInt currency &amp; PII-redacted A4 audit PDF.</p>
+      </div>
+    </section>
+
+    <div class="disclaimer-banner" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by U.S. CMS or HHS. Exported CMS pipe-delimited CSV payloads contain zero watermarks or copyright lines.
+    </div>
+    <div class="scope-banner" role="note">
+      Scope Boundary: Validates official PY2023+ headers, RFC-4180 syntax, 80840 Luhn NPIs, 10-digit NDCs, conditional rules &amp; 250 MB splitting offline. Does not query live CMS NPPES / VPL / Teaching Hospital registries — run CMS Portal Pre-Validation before final attestation.
+    </div>
+
+    <section class="profile-bar" aria-label="Template and batch controls">
+      <div class="profile-bar-left">
+        <div class="profile-control">
+          <label for="templateSelect">Template</label>
+          <select id="templateSelect"></select>
+        </div>
+        <div class="profile-control">
+          <label for="programYearSelect">Program Year</label>
+          <select id="programYearSelect"></select>
+        </div>
+        <div class="profile-control">
+          <label for="chunkLimitSelect">Split Cap</label>
+          <select id="chunkLimitSelect"></select>
+        </div>
+        <label class="toggle-label"><input id="chkMaskPreview" type="checkbox" checked> Redact Preview PII</label>
+      </div>
+      <div class="toolbar">
+        <button id="btnValidate" type="button" class="btn-primary">Validate Batch</button>
+        <button id="btnAutoRescue" type="button" class="btn-secondary">Run Auto-Rescue</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Workbench tabs">
+      <button id="tabBtnBatch" type="button" class="tab-btn active" data-tab="batch">1. Batch Import &amp; Presets</button>
+      <button id="tabBtnEditor" type="button" class="tab-btn" data-tab="editor">2. Full-Column Record Editor</button>
+      <button id="tabBtnExport" type="button" class="tab-btn" data-tab="export">3. Preflight Findings &amp; Export</button>
+    </nav>
+
+    <div id="globalNotice" class="notice" hidden></div>
+
+    <section id="panelBatch" class="card">
+      <div class="card-head">
+        <h2>Batch Intake (CSV / TSV / CMS Pipe)</h2>
+        <div class="toolbar">
+          <label class="btn btn-secondary file-label" for="fileImport">Import CSV / TSV / Pipe</label>
+          <input id="fileImport" type="file" accept=".csv,.tsv,.txt" class="sr-only">
+          <select id="presetSelect" aria-label="Load demo preset">
+            <option value="general_clean">Preset: General Clean (2 rows · 80 cols)</option>
+            <option value="general_redteam">Preset: General Red-Team (NPI/NDC/Pipe/PII)</option>
+            <option value="ownership_clean">Preset: Ownership Clean (1 row · 35 cols)</option>
+            <option value="research_clean">Preset: Research Clean (1 row · 183 cols)</option>
+          </select>
+          <button id="btnLoadPreset" type="button" class="btn-secondary">Load Preset</button>
+          <button id="btnAddRow" type="button" class="btn-secondary">Add Row</button>
+        </div>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="table-wrap">
+        <table class="stack-mobile" aria-label="Batch records">
+          <thead>
+            <tr><th>Row</th><th>Recipient (Redacted)</th><th>NPI / Masked TIN</th><th>Date</th><th>Amount</th><th>Home ID</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="batchTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panelEditor" class="card" hidden>
+      <div class="card-head">
+        <h2 id="editorHeading">Record Editor (All Official Columns)</h2>
+        <div class="toolbar">
+          <select id="activeRowSelect" aria-label="Active record selector"></select>
+          <input id="columnFilterInput" type="search" placeholder="Filter column name..." aria-label="Filter columns">
+        </div>
+      </div>
+      <div id="editorFormContainer"></div>
+    </section>
+
+    <section id="panelExport" class="card" hidden>
+      <div class="card-head">
+        <h2>Preflight Gate, Pipe (|) Chunks &amp; Redacted Workpapers</h2>
+        <div class="toolbar">
+          <button id="btnDownloadPipe" type="button" class="btn-primary" disabled>Download CMS Pipe CSV</button>
+          <button id="btnDownloadZip" type="button" class="btn-primary" disabled>Download Multi-Part ZIP</button>
+          <button id="btnDownloadAuditCsv" type="button" class="btn-secondary" disabled>Redacted Audit CSV</button>
+          <button id="btnDownloadAuditPdf" type="button" class="btn-secondary" disabled>A4 Audit PDF</button>
+        </div>
+      </div>
+      <div id="exportSummaryBox" class="notice">Run Validate Batch to unlock CMS Pipe (|) export and audit workpapers.</div>
+      <h3>CMS Preflight Findings (<span id="findingsCount">0</span>)</h3>
+      <div class="table-wrap">
+        <table class="stack-mobile" aria-label="Validation findings">
+          <thead><tr><th>Severity</th><th>Code</th><th>Row</th><th>Column</th><th>Details (Redacted)</th></tr></thead>
+          <tbody id="findingsTableBody"></tbody>
+        </table>
+      </div>
+      <h3 class="mt-12">Auto-Rescue Audit Ledger (<span id="rescueCount">0</span>)</h3>
+      <div class="table-wrap">
+        <table class="stack-mobile" aria-label="Auto-rescue ledger">
+          <thead><tr><th>Row</th><th>Column</th><th>Before (Redacted)</th><th>After (Redacted)</th></tr></thead>
+          <tbody id="rescueTableBody"></tbody>
+        </table>
+      </div>
+      <h3 class="mt-12">Pipe (|) Output Preview (First 12 Lines · PII Redacted on Screen)</h3>
+      <pre id="pipePreview" class="code-preview"></pre>
+    </section>
+  </main>
+
+  <div id="pricingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="pricingModalTitle">OpenPayCSV Local v1.0.1 — Free Preview &amp; Licensing</h2>
+        <button id="btnCloseModal" type="button" class="btn-secondary">Close (Esc)</button>
+      </div>
+      <div id="pricingModalBody"></div>
+      <div class="disclaimer-box">
+        <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer wrap">
+    <div class="footer-links">
+      <a href="./cms-open-payments-pipe-delimited-csv-converter/">Pipe-Delimited Converter Guide</a>
+      <a href="./open-payments-npi-luhn-ndc-validation-errors/">NPI Luhn &amp; NDC Errors</a>
+      <a href="./cms-open-payments-250mb-file-split-guide/">250 MB File Split Guide</a>
+      <a href="./sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904 Checklist</a>
+      <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a>
+      <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a>
+    </div>
+    <p>Independent offline utility — not affiliated with CMS or HHS. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+
+  <script src="./checkout-config.js"></script>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

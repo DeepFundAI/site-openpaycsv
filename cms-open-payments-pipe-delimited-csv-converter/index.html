@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CMS Open Payments Pipe-Delimited CSV Converter Offline</title>
+  <meta name="description" content="Convert Excel comma or tab sheets into CMS Open Payments pipe-delimited (|) CSVs locally without changing Windows regional settings or uploading data.">
+  <link rel="canonical" href="https://openpaycsv.deepfundai.com/cms-open-payments-pipe-delimited-csv-converter/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CMS Open Payments Pipe-Delimited CSV Converter Offline">
+  <meta property="og:description" content="Convert Excel comma or tab sheets into CMS Open Payments pipe-delimited (|) CSVs locally without changing Windows regional settings or uploading data.">
+  <meta property="og:url" content="https://openpaycsv.deepfundai.com/cms-open-payments-pipe-delimited-csv-converter/">
+  <meta property="og:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CMS Open Payments Pipe-Delimited CSV Converter Offline">
+  <meta name="twitter:description" content="Convert Excel comma or tab sheets into CMS Open Payments pipe-delimited (|) CSVs locally without changing Windows regional settings or uploading data.">
+  <meta name="twitter:image" content="https://openpaycsv.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23ffffff'%3EOPAY%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">OPAY</span><span>OpenPayCSV Local</span><span class="brand-sub">CMS 42 CFR 403.904</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by the U.S. CMS or HHS. Exported pipe-delimited CSV files contain pure regulatory data with zero tool watermarks or copyright lines injected. Always validate in the CMS Open Payments portal before attestation.
+    </div>
+
+    <section class="seo-hero">
+      <h1>CMS Open Payments Pipe-Delimited (|) CSV Converter — Offline Guide</h1>
+      <p>The CMS Open Payments bulk upload portal requires <strong>pipe-delimited (<code>|</code>)</strong> flat files aligned with the official CMS Submission Data Mapping Document. Standard Excel exports use commas, forcing Windows users to alter OS Regional List Separator settings — a brittle workaround that breaks other accounting spreadsheets.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Why Excel Locale Hacks Fail During February–March Filing Peaks</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>Workflow Risk</th><th>Windows Control Panel Locale Hack</th><th>OpenPayCSV Local (Browser RAM)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Embedded <code>|</code> or Line Breaks</td><td>Silently shifts columns and rejects the entire file on portal upload</td><td>Sanitizes embedded pipes and newlines with an auditable Auto-Rescue log</td></tr>
+          <tr><td>Excel Leading-Zero Stripping</td><td>Drops leading zeros on ZIP codes, NDC segments, and NPI fields</td><td>Preserves exact string tokens and flags malformed lengths before export</td></tr>
+          <tr><td>Curly Quotes &amp; Malformed CSV</td><td>Leaves unclosed RFC-4180 quotes or smart quotes undetected</td><td>Hard-blocks EOF unclosed quotes and audits smart-quote normalization</td></tr>
+          <tr><td>HCP Confidentiality</td><td>Cloud converters upload physician names, NPIs, and payment totals</td><td>Runs 100% in browser RAM under <code>CSP: connect-src 'none'</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Clean-Room Comma/TSV to CMS Pipe (<code>|</code>) Pipeline</h2>
+      <ul>
+        <li><strong>Strict RFC-4180 Input Parsing</strong>: Reads comma-delimited (<code>,</code>), tab-delimited (<code>TSV</code>), or existing pipe-delimited (<code>|</code>) extracts without silently coercing misspelled headers or invalid booleans.</li>
+        <li><strong>Pure CMS Payload Output (80 / 183 / 35 Columns)</strong>: Serializes exact PY2023+ column order with CRLF (<code>\r\n</code>) endings across General Payments (80 cols, including official <code>CONTEXT_OF_TH_PAYMENT</code>), Research Payments (183 cols), and Physician Ownership (35 cols) — flagging disallowed characters (<code>E-9005</code>) with strictly zero injected banners, watermarks, or copyright footers inside exported data files.</li>
+        <li><strong>Full-Surface Audit Redaction</strong>: Keeps personal contact emails, phone numbers, and internal compliance notes scrubbed in your A4 workpaper PDF while preserving valid NPIs, NDCs, and official dates.</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Open OpenPayCSV Local Workbench</a>
+        <a class="btn btn-secondary" href="../open-payments-npi-luhn-ndc-validation-errors/">NPI Luhn &amp; NDC Errors</a>
+        <a class="btn btn-secondary" href="../cms-open-payments-250mb-file-split-guide/">250 MB File Split Guide</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline Healthcare Compliance Utilities">
+      <h2>Related Offline Healthcare Compliance Utilities</h2>
+      <p>Preparing other CMS or HIPAA flat files offline? Try <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a> (HIPAA X12 835 ERA parser) or <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a> (CMS-1500 &amp; 837P preflight).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">OpenPayCSV Workbench</a>
+      <a href="../open-payments-npi-luhn-ndc-validation-errors/">NPI &amp; NDC Errors</a>
+      <a href="../cms-open-payments-250mb-file-split-guide/">250 MB Splitter</a>
+      <a href="../sunshine-act-42-cfr-403-904-csv-preflight-checklist/">42 CFR 403.904 Checklist</a>
+      <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 Local</a>
+      <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with CMS or HHS. Always verify against official CMS Open Payments documentation. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,245 @@
+// OpenPayCSV Local v1.0.1 — Clean & Red-Team Presets Across General (80), Ownership (35), Research (183) Templates.
+// All demo contacts strictly use @example.com; clean presets pass 80840 Luhn NPI & 10-digit FDA NDC rules.
+import { TEMPLATES } from './cms-spec-data.mjs';
+
+export function createBlankRecord(templateId, headerOverrides = {}) {
+  const tpl = TEMPLATES[templateId] || TEMPLATES.general;
+  const rec = {};
+  for (const h of tpl.headers) rec[h] = '';
+  rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_NAME = headerOverrides.orgName ?? 'Northstar BioMed Inc.';
+  rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_ID = headerOverrides.orgId ?? '1000000042';
+  rec.CONSOLIDATED_REPORT_INDICATOR = headerOverrides.consolidated ?? 'N';
+  rec.RESUBMISSION_FILE_INDICATOR = headerOverrides.resubmission ?? 'N';
+  if (templateId === 'general') {
+    const rt = headerOverrides.recipientType ?? '1';
+    rec.COVERED_RECIPIENT_TYPE = rt;
+    rec.RECIPIENT_COUNTRY = 'US';
+    rec.RELATED_PRODUCT_INDICATOR = 'N';
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_MAKING_PAYMENT_NAME = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_NAME;
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_MAKING_PAYMENT_REGISTRATION_ID = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_ID;
+    rec.NUMBER_OF_PAYMENTS_INCLUDED_IN_TOTAL_AMOUNT = '1';
+    rec.FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE = '1';
+    rec.NATURE_OF_PAYMENT_OR_TRANSFER_OF_VALUE = '1';
+    rec.PHYSICIAN_OWNERSHIP_INDICATOR = rt === '1' ? 'N' : '';
+    rec.THIRD_PARTY_PAYMENT_RECIPIENT_INDICATOR = '3';
+    rec.PREVIOUSLY_DELETED_INDICATOR = 'N';
+  } else if (templateId === 'ownership') {
+    rec.OWNERSHIP_INVESTMENT_PHYSICIAN__S_COUNTRY = 'US';
+    rec.OWNERSHIP_INVESTMENT_PHYSICIAN_S_PRIMARY_TYPE = '1';
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_REPORTING_OWNERSHIP_NAME = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_NAME;
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPOREPORTING_OWNERSHIP_REGISTRATION_ID = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_ID;
+    rec.PREVIOUSLY_DELETED_INDICATOR = 'N';
+    rec.INTEREST_HELD_BY_PHYSICIAN_OR_AN_IMMEDIATE_FAMILY_MEMBER = '1';
+  } else if (templateId === 'research') {
+    rec.COVERED_RECIPIENT_TYPE = '1';
+    rec.RECIPIENT_COUNTRY = 'US';
+    rec.RELATED_PRODUCT_INDICATOR = 'N';
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_MAKING_PAYMENT_NAME = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_NAME;
+    rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_MAKING_PAYMENT_REGISTRATION_ID = rec.APPLICABLE_MANUFACTURER_OR_APPLICABLE_GPO_ID;
+    rec.PREVIOUSLY_DELETED_INDICATOR = 'N';
+    rec.FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE = '1';
+    rec.PRE_CLINICAL_RESEARCH_INDICATOR = 'N';
+    rec.DELAY_IN_PUBLICATION_OF_RESEARCH_PAYMENT_INDICATOR = '3';
+    rec.PRINCIPAL_INVESTIGATOR_COVERED_RECIPIENT_INDICATOR = 'N';
+  }
+  return rec;
+}
+
+function makeRec(templateId, fields) {
+  const base = createBlankRecord(templateId, fields.COVERED_RECIPIENT_TYPE ? { recipientType: fields.COVERED_RECIPIENT_TYPE } : {});
+  return { ...base, ...fields };
+}
+
+export function getPresetBatch(presetId) {
+  if (presetId === 'general_clean') {
+    return {
+      templateId: 'general',
+      programYear: '2025',
+      records: [
+        makeRec('general', {
+          COVERED_RECIPIENT_TYPE: '1',
+          COVERED_RECIPIENT_FIRST_NAME: 'Elena',
+          COVERED_RECIPIENT_LAST_NAME: 'Vance',
+          RECIPIENT_PRIMARY_BUSINESS_STREET_ADDRESS_LINE_1: '400 Beacon Ave Suite 310',
+          RECIPIENT_CITY: 'Boston',
+          RECIPIENT_STATE: 'MA',
+          RECIPIENT_ZIP_CODE: '02116',
+          RECIPIENT_COUNTRY: 'US',
+          RECIPIENT_EMAIL_ADDRESS: 'elena.vance@example.com',
+          COVERED_RECIPIENT_PRIMARY_TYPE: '1',
+          COVERED_RECIPIENT_NPI: '1234567893',
+          COVERED_RECIPIENT_SPECIALTY: '207RC0000X',
+          COVERED_RECIPIENT_LICENSE_STATE_AND_LICENSE_NUMBER_1: 'MA-248910',
+          RELATED_PRODUCT_INDICATOR: 'Y',
+          COVERED_OR_NONCOVERED_INDICATOR_1: '1',
+          INDICATE_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: '1',
+          PRODUCT_CATEGORY_OR_THERAPEUTIC_AREA_1: 'Cardiology',
+          NAME_OF_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: 'CardioCalm XR',
+          ASSOCIATED_DRUG_OR_BIOLOGICAL_NDC_1: '0093-3109-05',
+          HOME_SYSTEM_PAYMENT_ID: 'GEN-2025-001',
+          TOTAL_AMOUNT_OF_PAYMENT: '1425.50',
+          DATE_OF_PAYMENT: '20250618',
+          NUMBER_OF_PAYMENTS_INCLUDED_IN_TOTAL_AMOUNT: '1',
+          FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+          NATURE_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '7',
+          CITY_OF_TRAVEL: 'Chicago',
+          STATE_OF_TRAVEL: 'IL',
+          COUNTRY_OF_TRAVEL: 'US',
+          CONTEXTUAL_INFORMATION: 'Advisory board travel for clinical protocol review'
+        }),
+        makeRec('general', {
+          COVERED_RECIPIENT_TYPE: '2',
+          TEACHING_HOSPITAL_NAME: 'Harborview Academic Medical Center',
+          TEACHING_HOSPITAL_TAX_ID_NUMBER_TIN: '131334213',
+          RECIPIENT_PRIMARY_BUSINESS_STREET_ADDRESS_LINE_1: '900 Harbor Plaza',
+          RECIPIENT_CITY: 'Baltimore',
+          RECIPIENT_STATE: 'MD',
+          RECIPIENT_ZIP_CODE: '21205',
+          RECIPIENT_COUNTRY: 'US',
+          RECIPIENT_EMAIL_ADDRESS: 'grants.office@example.com',
+          RELATED_PRODUCT_INDICATOR: 'Y',
+          COVERED_OR_NONCOVERED_INDICATOR_1: '1',
+          INDICATE_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: '2',
+          PRODUCT_CATEGORY_OR_THERAPEUTIC_AREA_1: 'Orthopedics',
+          NAME_OF_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: 'OrthoGuide Plate',
+          PRIMARY_DEVICE_IDENTIFIER_1: '00884838000011',
+          HOME_SYSTEM_PAYMENT_ID: 'GEN-2025-002',
+          TOTAL_AMOUNT_OF_PAYMENT: '8500.00',
+          DATE_OF_PAYMENT: '20250912',
+          NUMBER_OF_PAYMENTS_INCLUDED_IN_TOTAL_AMOUNT: '1',
+          FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+          NATURE_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '15',
+          CONTEXT_OF_TH_PAYMENT: 'Surgical simulation facility space fee for accredited medical residency training',
+          PHYSICIAN_OWNERSHIP_INDICATOR: '',
+          CONTEXTUAL_INFORMATION: 'Teaching hospital surgical simulation facility fee'
+        })
+      ]
+    };
+  }
+
+  if (presetId === 'general_redteam') {
+    return {
+      templateId: 'general',
+      programYear: '2025',
+      records: [
+        makeRec('general', {
+          COVERED_RECIPIENT_TYPE: '1',
+          COVERED_RECIPIENT_FIRST_NAME: 'Marcus',
+          COVERED_RECIPIENT_LAST_NAME: 'Sterling',
+          RECIPIENT_PRIMARY_BUSINESS_STREET_ADDRESS_LINE_1: '1200 Oak St',
+          RECIPIENT_CITY: 'Austin',
+          RECIPIENT_STATE: 'TX',
+          RECIPIENT_ZIP_CODE: '78701',
+          RECIPIENT_COUNTRY: 'US',
+          RECIPIENT_EMAIL_ADDRESS: 'secret.ops@example.com',
+          COVERED_RECIPIENT_PRIMARY_TYPE: '1',
+          COVERED_RECIPIENT_NPI: '1234567890',
+          COVERED_RECIPIENT_LICENSE_STATE_AND_LICENSE_NUMBER_1: 'TX-77421',
+          RELATED_PRODUCT_INDICATOR: 'Y',
+          COVERED_OR_NONCOVERED_INDICATOR_1: '1',
+          INDICATE_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: '1',
+          PRODUCT_CATEGORY_OR_THERAPEUTIC_AREA_1: 'Oncology',
+          NAME_OF_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: 'OncoShield\u2014Plus',
+          ASSOCIATED_DRUG_OR_BIOLOGICAL_NDC_1: '00093-3109-05',
+          HOME_SYSTEM_PAYMENT_ID: 'RT-2025-001',
+          TOTAL_AMOUNT_OF_PAYMENT: '499.95',
+          DATE_OF_PAYMENT: '2025-03-14',
+          NUMBER_OF_PAYMENTS_INCLUDED_IN_TOTAL_AMOUNT: '1',
+          FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+          NATURE_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '7',
+          CONTEXTUAL_INFORMATION: 'Speaker | call +493012345678 or +49/30/901820 or +44 2079460958 ref TIN 99-1234567'
+        }),
+        makeRec('general', {
+          COVERED_RECIPIENT_TYPE: '2',
+          TEACHING_HOSPITAL_NAME: 'St. Jude\u2019s Metro Teaching',
+          TEACHING_HOSPITAL_TAX_ID_NUMBER_TIN: '991234567',
+          RECIPIENT_PRIMARY_BUSINESS_STREET_ADDRESS_LINE_1: '88 Civic Center',
+          RECIPIENT_CITY: 'Newark',
+          RECIPIENT_STATE: 'NJ',
+          RECIPIENT_ZIP_CODE: '07102',
+          RECIPIENT_COUNTRY: 'US',
+          RECIPIENT_EMAIL_ADDRESS: 'compliance.lead@example.com',
+          RELATED_PRODUCT_INDICATOR: 'N',
+          HOME_SYSTEM_PAYMENT_ID: 'RT-2025-002',
+          TOTAL_AMOUNT_OF_PAYMENT: '0.00',
+          DATE_OF_PAYMENT: '20250401',
+          NUMBER_OF_PAYMENTS_INCLUDED_IN_TOTAL_AMOUNT: '1',
+          FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+          NATURE_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+          CONTEXTUAL_INFORMATION: 'Cross-row ref 991234567 & 00442079460958 & 212-555-0199'
+        })
+      ]
+    };
+  }
+
+  if (presetId === 'ownership_clean') {
+    return {
+      templateId: 'ownership',
+      programYear: '2025',
+      records: [
+        makeRec('ownership', {
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_FIRST_NAME: 'David',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_LAST_NAME: 'Kowalski',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_BUSINESS_STREET_ADDRESS_LINE_1: '215 Lake Shore Dr',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_CITY: 'Chicago',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_STATE: 'IL',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_ZIP_CODE: '60611',
+          OWNERSHIP_INVESTMENT_PHYSICIAN__S_COUNTRY: 'US',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_EMAIL_ADDRESS: 'david.kowalski@example.com',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_PRIMARY_TYPE: '1',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_OR_TEACHING_HOSPITAL_NPI: '1245319599',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_SPECIALTY: '207X00000X',
+          OWNERSHIP_INVESTMENT_PHYSICIAN_S_LICENSE_STATE_AND_LICENSE_NUMBER_1: 'IL-036114209',
+          HOME_SYSTEM_PAYMENT_ID: 'OWN-2025-001',
+          INTEREST_HELD_BY_PHYSICIAN_OR_AN_IMMEDIATE_FAMILY_MEMBER: '1',
+          DOLLAR_AMOUNT_INVESTED: '25000.00',
+          VALUE_OF_INTEREST: '31500.00',
+          TERMS_OF_INTEREST: 'Preferred Class B units with standard 4-year vesting'
+        })
+      ]
+    };
+  }
+
+  return {
+    templateId: 'research',
+    programYear: '2025',
+    records: [
+      makeRec('research', {
+        COVERED_RECIPIENT_TYPE: '3',
+        NON_COVERED_RECIPIENT_ENTITY_NAME: 'Midwest Clinical Research Foundation',
+        RECIPIENT_BUSINESS_STREET_ADDRESS_LINE_1: '750 Discovery Way',
+        RECIPIENT_CITY: 'Madison',
+        RECIPIENT_STATE: 'WI',
+        RECIPIENT_ZIP_CODE: '53705',
+        RECIPIENT_COUNTRY: 'US',
+        RECIPIENT_EMAIL_ADDRESS: 'trials.admin@example.com',
+        RELATED_PRODUCT_INDICATOR: 'Y',
+        COVERED_OR_NONCOVERED_INDICATOR_1: '1',
+        INDICATE_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: '3',
+        PRODUCT_CATEGORY_OR_THERAPEUTIC_AREA_1: 'Immunology',
+        NAME_OF_DRUG_OR_BIOLOGICAL_OR_DEVICE_OR_MEDICAL_SUPPLY_1: 'ImmunoVex Bio',
+        ASSOCIATED_DRUG_OR_BIOLOGICAL_NDC_1: '55513-710-01',
+        HOME_SYSTEM_PAYMENT_ID: 'RES-2025-001',
+        TOTAL_AMOUNT_OF_RESEARCH_PAYMENT_U_S_DOLLARS: '48250.00',
+        DATE_OF_PAYMENT: '20250722',
+        FORM_OF_PAYMENT_OR_TRANSFER_OF_VALUE: '1',
+        PRE_CLINICAL_RESEARCH_INDICATOR: 'N',
+        DELAY_IN_PUBLICATION_OF_RESEARCH_PAYMENT_INDICATOR: '3',
+        NAME_OF_STUDY: 'Phase III Multicenter Autoimmune Response Trial',
+        CLINICALTRIALS_GOV_IDENTIFIER: 'NCT05842109',
+        PRINCIPAL_INVESTIGATOR_COVERED_RECIPIENT_INDICATOR: 'Y',
+        PRINCIPAL1_INVESTIGATOR_COVERED_RECIPIENT_TYPE: '1',
+        PRINCIPAL1_INVESTIGATOR_FIRST_NAME: 'Priya',
+        PRINCIPAL1_INVESTIGATOR_LAST_NAME: 'Natarajan',
+        PRINCIPAL1_INVESTIGATOR_BUSINESS_STREET_ADDRESS_LINE_1: '750 Discovery Way',
+        PRINCIPAL1_INVESTIGATOR_CITY: 'Madison',
+        PRINCIPAL1_INVESTIGATOR_STATE: 'WI',
+        PRINCIPAL1_INVESTIGATOR_ZIP_CODE: '53705',
+        PRINCIPAL1_INVESTIGATOR_COUNTRY: 'US',
+        PRINCIPAL1_INVESTIGATOR_PRIMARY_TYPE: '1',
+        PRINCIPAL1_INVESTIGATOR_NPI: '1003000126',
+        PRINCIPAL1_INVESTIGATOR_LICENSE_STATE_AND_LICENSE_NUMBER_1: 'WI-55901'
+      })
+    ]
+  };
+}
